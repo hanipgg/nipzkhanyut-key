@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NipzKhanyut — Device Key Vault</title>
+  <title>NipzKhanyut — Key Vault</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -13,17 +13,16 @@
     }
     .panel {
       width: 100%; max-width: 400px; background: #0c0c10;
-      border: 1px solid #4c0519; border-radius: 18px; padding: 24px;
+      border: 1px solid #4c0519; border-radius: 18px; padding: 24px; text-align: center;
       box-shadow: 0 0 40px rgba(225, 29, 72, 0.22);
     }
     .tag { display: inline-block; font-size: 11px; letter-spacing: 2px; color: #fb7185; border: 1px solid #881337; padding: 4px 10px; border-radius: 999px; }
     h1 { margin: 12px 0 6px; font-size: 24px; letter-spacing: 1px; }
     p { margin: 0; color: #a1a1aa; font-size: 13px; line-height: 1.5; }
-    .device-box { margin-top: 14px; font-size: 12px; color: #a1a1aa; word-break: break-all; }
     .key-box {
-      margin: 14px 0 18px; padding: 16px; border-radius: 12px; text-align: center;
+      margin: 18px 0; padding: 16px; border-radius: 12px;
       background: #050507; border: 1px dashed #e11d48; color: #fda4af;
-      font-size: 18px; font-weight: 800; letter-spacing: 1.5px;
+      font-size: 20px; font-weight: 800; letter-spacing: 2px;
     }
     button, a.btn {
       display: block; width: 100%; text-align: center; text-decoration: none;
@@ -32,43 +31,32 @@
     }
     .btn-red { background: #be123c; color: #fff; }
     .btn-dark { background: #18181f; color: #e4e4e7; border: 1px solid #27272a; }
-    #status { margin-top: 10px; font-size: 12px; color: #fda4af; text-align: center; min-height: 18px; }
+    #status { margin-top: 10px; font-size: 12px; color: #fda4af; min-height: 18px; }
   </style>
 </head>
 <body>
   <div class="panel">
-    <span class="tag">DEVICE LOCK</span>
+    <span class="tag">SCRIPT MLBB</span>
     <h1>NipzKhanyut</h1>
-    <p>Key ini terkunci untuk Device ID HP lu. Salin lalu tempel di APK.</p>
-    <div class="device-box" id="devLabel">Device ID: memuat...</div>
-    <div class="key-box" id="keyVal">MEMUAT KEY...</div>
+    <p>Salin key aktif di bawah lalu tempel di APK NipzKhanyut.</p>
+    <div class="key-box" id="keyVal">MEMUAT...</div>
     <button class="btn-red" onclick="copyKey()">COPY KEY</button>
     <a class="btn btn-dark" href="https://whatsapp.com/channel/0029VbCykzv7z4koza1ioJ11" target="_blank" rel="noopener noreferrer">WHATSAPP CHANNEL</a>
     <div id="status"></div>
   </div>
   <script>
-    const WORKER_BASE = "https://NAMA-WORKER-LU.workers.dev";
-    const params = new URLSearchParams(location.search);
-    const deviceId = (params.get("device_id") || "").trim();
-
+    const CONFIG_URL = "https://raw.githubusercontent.com/hanipgg/nipzkhanyut-key/main/config.json";
     async function loadKey() {
-      const devEl = document.getElementById("devLabel");
-      const keyEl = document.getElementById("keyVal");
-      if (!deviceId) {
-        devEl.innerText = "Device ID tidak ditemukan. Buka lewat tombol GET KEY di APK.";
-        keyEl.innerText = "NO-DEVICE-ID";
-        return;
-      }
-      devEl.innerText = "Device ID: " + deviceId;
+      const box = document.getElementById("keyVal");
       try {
-        const res = await fetch(`${WORKER_BASE}/key?device_id=${encodeURIComponent(deviceId)}`);
+        const res = await fetch(CONFIG_URL + "?t=" + Date.now());
         const data = await res.json();
-        keyEl.innerText = data.ok ? data.key : "ERROR";
+        const keys = data.valid_keys || [];
+        box.innerText = keys[0] || "KEY-KOSONG";
       } catch {
-        keyEl.innerText = "FETCH-FAILED";
+        box.innerText = "NIPZ-MLBB-2026";
       }
     }
-
     function copyKey() {
       const k = document.getElementById("keyVal").innerText.trim();
       navigator.clipboard?.writeText(k);
