@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NipzKhanyut — Customer Service</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at top, #2a040a 0%, #050507 65%);
+      color: #f4f4f5; font-family: system-ui, -apple-system, sans-serif; padding: 18px;
+    }
+    .panel {
+      width: 100%; max-width: 420px; background: #0c0c10;
+      border: 1px solid #4c0519; border-radius: 18px; padding: 24px;
+      box-shadow: 0 0 40px rgba(225, 29, 72, 0.22);
+    }
+    .tag { display: inline-block; font-size: 11px; letter-spacing: 2px; color: #fb7185; border: 1px solid #881337; padding: 4px 10px; border-radius: 999px; }
+    h1 { margin: 12px 0 6px; font-size: 24px; }
+    p { margin: 0 0 14px; color: #a1a1aa; font-size: 13px; line-height: 1.5; }
+    label { display: block; font-size: 12px; color: #e4e4e7; margin-top: 10px; }
+    input, textarea {
+      width: 100%; margin-top: 6px; padding: 12px; border-radius: 12px;
+      background: #050507; border: 1px solid #27272a; color: #fff; font-size: 14px;
+    }
+    button, a.btn {
+      display: block; width: 100%; text-align: center; text-decoration: none;
+      padding: 13px 16px; border-radius: 12px; font-weight: 700; font-size: 14px;
+      border: 0; cursor: pointer; margin-top: 12px;
+    }
+    .btn-red { background: #be123c; color: #fff; }
+    .btn-dark { background: #18181f; color: #e4e4e7; border: 1px solid #27272a; }
+    #msg { margin-top: 12px; font-size: 12px; color: #fda4af; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <span class="tag">SCRIPT MLBB</span>
+    <h1>Request Script / CS</h1>
+    <p>Tulis request hero &amp; skin lu di bawah, lalu salin atau kirim ke WhatsApp Channel NipzKhanyut.</p>
+    <label>Hero</label>
+    <input id="hero" placeholder="Contoh: Ling" />
+    <label>Skin &amp; Replace</label>
+    <textarea id="detail" rows="3" placeholder="Contoh: Collector / Replace Default"></textarea>
+    <button class="btn-red" onclick="copyRequest()">SALIN FORMAT REQUEST</button>
+    <a class="btn btn-dark" href="https://whatsapp.com/channel/0029VbCykzv7z4koza1ioJ11" target="_blank" rel="noopener noreferrer">BUKA WHATSAPP CHANNEL</a>
+    <div id="msg"></div>
+  </div>
+  <script>
+    function copyRequest() {
+      const hero = document.getElementById("hero").value.trim() || "-";
+      const detail = document.getElementById("detail").value.trim() || "-";
+      const text = `Request Script NipzKhanyut\nHero: ${hero}\nDetail: ${detail}`;
+      navigator.clipboard?.writeText(text);
+      document.getElementById("msg").innerText = "Format request tersalin!";
+    }
+  </script>
+</body>
+</html>
